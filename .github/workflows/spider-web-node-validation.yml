@@ -1,0 +1,52 @@
+name: Deals Hub — Offline Spider Web Node Validation
+
+on:
+  pull_request:
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - "tests/fixtures/spider-web-node-*.yml"
+      - ".github/workflows/spider-web-node-validation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/TRTT-SPIDER-WEB-NODE.yml"
+      - "scripts/validate_spider_web_node.rb"
+      - "tests/fixtures/spider-web-node-*.yml"
+      - ".github/workflows/spider-web-node-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deals-hub-spider-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate Spider Web Node Contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Validate known-good synthetic fixture
+        run: ruby scripts/validate_spider_web_node.rb tests/fixtures/spider-web-node-valid.yml
+      - name: Ensure invalid synthetic fixture is rejected
+        run: |
+          if ruby scripts/validate_spider_web_node.rb tests/fixtures/spider-web-node-invalid.yml; then
+            echo "::error::Invalid fixture unexpectedly passed"
+            exit 1
+          fi
+      - name: Validate repository manifest when present
+        run: |
+          if [ -f .github/TRTT-SPIDER-WEB-NODE.yml ]; then
+            ruby scripts/validate_spider_web_node.rb .github/TRTT-SPIDER-WEB-NODE.yml
+          else
+            echo "::notice::Node manifest remains proposed in separate open PR #8; synthetic contract tests executed."
+          fi
