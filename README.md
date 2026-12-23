@@ -95,3 +95,8 @@ This repository is listed in the [TRTT Voyage public Spider Web directory](https
 - **Canonical public registry:** [public-spider-web-graph.json](https://github.com/TRTT-VOYAGE/TheRules/blob/main/registry/public-spider-web-graph.json).
 
 This directory link does not assert a runtime, API, package, shared-data, deployment, or automated workflow integration. Implementation, external validation, production readiness, indexing, and search ranking are not established by this listing. This repository retains its own source history, purpose, licence, and technical boundaries.
+
+
+## DIAMOND KING ENGINE Mother Record
+
+See the [canonical Engine Mother Record](docs/DIAMOND-KING-ENGINE-MOTHER-RECORD.md) for the repository scope, portfolio-reference boundaries, dependency map, audit evidence and verification gaps.
